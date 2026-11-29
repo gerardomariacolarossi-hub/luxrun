@@ -14,7 +14,7 @@ module.exports = async (req, res) => {
           currency: 'eur',
           product_data: {
             name: 'Luxembourg City Running Tour',
-            description: `${date} at ${time} — ${people} participant${people > 1 ? 's' : ''}`,
+            description: `${date} at ${time}, ${people} participant${people > 1 ? 's' : ''}`,
           },
           unit_amount: 2000,
         },
@@ -28,11 +28,11 @@ module.exports = async (req, res) => {
           currency: 'eur',
           product_data: {
             name: 'Earphone Rental',
-            description: 'Earphones for the tour — returned at the end',
+            description: 'One pair per participant, returned at the end of the tour',
           },
           unit_amount: 300,
         },
-        quantity: 1,
+        quantity: parseInt(people),
       });
     }
 
@@ -41,7 +41,7 @@ module.exports = async (req, res) => {
       line_items: lineItems,
       mode: 'payment',
       success_url: `${process.env.SITE_URL}/success.html?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${process.env.SITE_URL}/#detail`,
+      cancel_url: `${process.env.SITE_URL}/?payment=cancelled`,
       customer_email: email,
       metadata: {
         date,
