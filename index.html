@@ -237,6 +237,11 @@ nav.sc{border-bottom:1px solid var(--border)}
 .fg input,.fg select{border:1px solid var(--border);border-radius:10px;padding:11px 13px;font-size:15px;font-family:var(--font-body);outline:none;transition:border-color var(--ease);background:var(--white);color:var(--ink)}
 .fg input:focus,.fg select:focus{border-color:var(--ink)}
 .fgrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.al-hint{font-weight:400;color:var(--muted)}
+.al-grid{display:flex;flex-wrap:wrap;gap:8px}
+.al-opt{display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:100px;padding:8px 14px;font-size:14px;color:var(--ink);background:var(--white);cursor:pointer;transition:border-color var(--ease),background var(--ease)}
+.al-opt input{width:16px;height:16px;accent-color:var(--ink);cursor:pointer;margin:0}
+.al-opt:has(input:checked){background:var(--lime);border-color:var(--lime)}
 .ear-row{display:flex;align-items:center;gap:12px;background:var(--cream);border-radius:10px;padding:12px 14px;margin-bottom:16px;cursor:pointer}
 .ear-row input[type=checkbox]{width:17px;height:17px;accent-color:var(--ink);cursor:pointer;flex-shrink:0}
 .ear-row label{font-size:14px;cursor:pointer;flex:1}
@@ -542,11 +547,18 @@ footer{background:var(--dark);padding:56px 36px 32px}
         <div class="fg"><label>Last name</label><input type="text" placeholder="Rossi"></div>
       </div>
       <div class="fg"><label>Email address</label><input type="email" placeholder="mario@email.com"></div>
-      <div class="fgrow">
-        <div class="fg"><label>Participants</label><select id="np" onchange="updT()"><option value="1">1 person</option><option value="2">2 people</option><option value="3">3 people</option><option value="4">4 people</option></select></div>
-        <div class="fg"><label>Food allergies</label><select id="allergies-select" onchange="toggleOther(this)"><option value="None">None</option><option value="Nut allergy">Nut allergy</option><option value="Gluten intolerance">Gluten intolerance</option><option value="Lactose intolerance">Lactose intolerance</option><option value="Other">Other (please specify)</option></select></div>
-<div class="fg" id="other-allergy-wrap" style="display:none"><label>Please specify</label><input type="text" id="other-allergy" placeholder="Describe your allergy or intolerance"></div>
+      <div class="fg"><label>Participants</label><select id="np" onchange="updT()"><option value="1">1 person</option><option value="2">2 people</option><option value="3">3 people</option><option value="4">4 people</option></select></div>
+      <div class="fg">
+        <label>Food allergies or intolerances <span class="al-hint">(for everyone in your booking, tick all that apply)</span></label>
+        <div class="al-grid" id="al-grid">
+          <label class="al-opt"><input type="checkbox" value="None" checked onchange="alChange(this)">None</label>
+          <label class="al-opt"><input type="checkbox" value="Nut allergy" onchange="alChange(this)">Nuts</label>
+          <label class="al-opt"><input type="checkbox" value="Gluten intolerance" onchange="alChange(this)">Gluten</label>
+          <label class="al-opt"><input type="checkbox" value="Lactose intolerance" onchange="alChange(this)">Lactose</label>
+          <label class="al-opt"><input type="checkbox" value="Other" onchange="alChange(this)">Other</label>
+        </div>
       </div>
+      <div class="fg" id="other-allergy-wrap" style="display:none"><label>Please specify</label><input type="text" id="other-allergy" maxlength="200" placeholder="E.g. egg allergy, or who has which allergy if you book for more people"></div>
       <div class="ear-row">
         <input type="checkbox" id="ears" onchange="updT()">
         <label for="ears">Add earphone rental</label>
@@ -754,8 +766,7 @@ async function doPay(){
   const firstName = document.querySelector('input[placeholder="Mario"]').value;
   const lastName = document.querySelector('input[placeholder="Rossi"]').value;
   const email = document.querySelector('input[type="email"]').value;
-  const allergiesSelect = document.getElementById('allergies-select').value;
-  const allergies = allergiesSelect === 'Other' ? (document.getElementById('other-allergy').value || 'Other') : allergiesSelect;
+  const allergies = getAllergies();
 
   if (!firstName || !lastName || !email || !sel) {
     alert('Please fill in all fields and select a date.');
@@ -791,9 +802,24 @@ async function doPay(){
     btn.disabled = false;
   }
 }
-function toggleOther(sel) {
-  const wrap = document.getElementById('other-allergy-wrap');
-  wrap.style.display = sel.value === 'Other' ? 'block' : 'none';
+// ALLERGIES (multiple choice)
+function alBoxes(){return Array.from(document.querySelectorAll('#al-grid input'))}
+function alChange(box){
+  const boxes=alBoxes();
+  if(box.value==='None'&&box.checked){boxes.forEach(b=>{if(b!==box)b.checked=false})}
+  else if(box.checked){boxes.find(b=>b.value==='None').checked=false}
+  if(!boxes.some(b=>b.checked)){boxes.find(b=>b.value==='None').checked=true}
+  const other=boxes.find(b=>b.value==='Other').checked;
+  document.getElementById('other-allergy-wrap').style.display=other?'flex':'none';
+}
+function getAllergies(){
+  const picked=alBoxes().filter(b=>b.checked).map(b=>b.value);
+  if(!picked.length||picked.includes('None'))return 'None';
+  return picked.map(v=>{
+    if(v!=='Other')return v;
+    const t=document.getElementById('other-allergy').value.trim();
+    return t?'Other: '+t:'Other';
+  }).join(', ');
 }
 
 loadSessions();
