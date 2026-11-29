@@ -155,10 +155,10 @@ module.exports = async (req, res) => {
           html: `
             <div style="font-family:sans-serif;max-width:560px;margin:0 auto;padding:32px;color:#18180F">
               <div style="background:#D6F53C;border-radius:12px;padding:14px 20px;margin-bottom:28px"><span style="font-size:20px;font-weight:800;letter-spacing:-0.02em;color:#18180F">LuxRun</span><span style="font-size:13px;color:#18180F;margin-left:10px">Running tours that tell stories</span></div>
-              <h1 style="font-size:24px;font-weight:700;margin-bottom:8px">Booking cancelled</h1>
+              <h1 style="font-size:24px;font-weight:700;margin-bottom:8px">We are sorry to see you go</h1>
               <p style="color:#555;line-height:1.7;margin-bottom:24px">Your booking for the Luxembourg City Running Tour on <strong>${when}</strong> has been cancelled.</p>
               <p style="color:#555;line-height:1.7;margin-bottom:24px">Your refund has been processed and will appear on your statement within 5-10 business days.</p>
-              <p style="color:#555;line-height:1.7;margin-bottom:16px">We hope to see you on a future run!</p>
+              <p style="color:#555;line-height:1.7;margin-bottom:16px">We hope to see you on a future run! Follow us on <a href="https://www.instagram.com/luxrun_tours/" style="color:#18180F">Instagram</a> to hear about new dates and routes.</p>
               <p style="color:#555;line-height:1.7">Questions? Just reply to this email or write to <a href="mailto:luxrun.tours@outlook.com" style="color:#18180F">luxrun.tours@outlook.com</a>.</p>
               <hr style="border:none;border-top:1px solid #E0E0E0;margin:24px 0">
               <p style="color:#999;font-size:12px">2026 LuxRun. Luxembourg City.</p>
