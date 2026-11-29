@@ -247,6 +247,18 @@ nav.sc{border-bottom:1px solid var(--border)}
 .pay-btn{width:100%;background:var(--ink);color:var(--white);border:none;padding:14px;border-radius:12px;font-size:16px;font-weight:600;font-family:var(--font-title);cursor:pointer;margin-top:12px;transition:background var(--ease)}
 .pay-btn:hover{background:var(--ink2)}
 .refund-note{font-size:12px;color:var(--muted);text-align:center;margin-top:8px;line-height:1.5}
+.refund-note a{color:inherit}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:32px 0 0}
+.fact{background:var(--white);border-radius:var(--r);padding:18px 20px;border:1px solid var(--border)}
+.fact-l{font-family:var(--font-title);font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.fact-v{font-family:var(--font-title);font-size:17px;font-weight:700;color:var(--ink);line-height:1.3}
+.fact-s{font-size:13px;color:var(--ink2);line-height:1.5;margin-top:4px}
+@media(max-width:768px){.facts{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.facts{gap:10px}.fact{padding:14px}.fact-v{font-size:15px}.fact-s{font-size:12px}}
+.tcard-meta{font-size:13px;font-weight:600;color:var(--ink);margin:-6px 0 16px}
+.cal-empty{display:none;font-size:14px;color:var(--ink2);text-align:center;padding:4px 16px 16px;line-height:1.6}
+.pay-cancelled{display:none;background:#FFF8E6;border:1px solid #F0D060;border-radius:12px;padding:14px 16px;margin:24px 0 0;font-size:14px;color:#7A5F00;line-height:1.6}
+.health-note{font-size:12px;color:var(--muted);text-align:center;margin-top:6px;line-height:1.5}
 
 /* BRING */
 .bring{background:var(--cream);padding:88px 36px}
@@ -448,6 +460,7 @@ footer{background:var(--dark);padding:56px 36px 32px}
         </div>
         <div class="tcard-body">
           <p class="tcard-desc">From the modern EU quarter of Kirchberg to the most beautiful viewpoint in Europe. Luxembourg City told through running and stories.</p>
+          <p class="tcard-meta">About 6 km &middot; EUR 20 per person &middot; Audio in English</p>
           <div class="kit-badge"><svg class="gift-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12.5h18"/><path d="M12 8c-1.5-3-5-3.5-5-1.2C7 8 9 8 12 8Zm0 0c1.5-3 5-3.5 5-1.2C17 8 15 8 12 8Z"/></svg>Finish-line surprise included</div><br><span class="tcard-link">View tour and book</span>
         </div>
       </div>
@@ -473,6 +486,15 @@ footer{background:var(--dark);padding:56px 36px 32px}
       <p class="ey">Luxembourg City Running Tour</p>
       <h2>Four chapters.<br>One unforgettable city.</h2>
     </div>
+    <div class="pay-cancelled" id="pay-cancelled">Your payment was not completed, so no booking was made. Pick a date below to try again.</div>
+    <div class="facts">
+      <div class="fact"><div class="fact-l">Distance</div><div class="fact-v">About 6 km</div><div class="fact-s">From Kirchberg to the city centre</div></div>
+      <div class="fact"><div class="fact-l">Running time</div><div class="fact-v">About 40 min</div><div class="fact-s">Pace around 6:00-6:30 min/km, adapted to the group</div></div>
+      <div class="fact"><div class="fact-l">Whole experience</div><div class="fact-v">About 1h15 to 1h30</div><div class="fact-s">Warm-up and briefing, the run, and a stop at the finish</div></div>
+      <div class="fact"><div class="fact-l">Audio language</div><div class="fact-v">English</div><div class="fact-s">More languages coming soon</div></div>
+      <div class="fact"><div class="fact-l">Group size</div><div class="fact-v">Max 12 people</div><div class="fact-s">Join alone or with friends</div></div>
+      <div class="fact"><div class="fact-l">Price</div><div class="fact-v">EUR 20 per person</div><div class="fact-s">Audio tour and finish-line kit included</div></div>
+    </div>
     <div class="route-grid">
       <div class="c-card"><div class="c-num">Block 01</div><h4>The Modern City</h4><p>Where Luxembourg's ambition meets European power. Kirchberg, the EU quarter, architecture that dares.</p></div>
       <div class="c-card"><div class="c-num">Block 02</div><h4>Into the Old Town</h4><p>Cobbled streets, hidden squares, and the social heart of the city.</p></div>
@@ -483,13 +505,13 @@ footer{background:var(--dark);padding:56px 36px 32px}
       <div class="m-card">
         <div class="m-label">Start point</div>
         <h4>Coque Sports Centre</h4>
-        <p>Kirchberg, Luxembourg City. Arrive 5 minutes early. Look for the LuxRun guide.</p>
+        <p>Kirchberg, Luxembourg City. Arrive 5 minutes early. Look for the LuxRun guide. Coming by car? The Coque has a paid car park. Check its closing time, as you will need to come back from the finish to collect your car.</p>
         <a class="m-map" href="https://www.google.com/maps/search/?api=1&query=49.624222,6.15575" target="_blank" rel="noopener">Open in Google Maps</a>
       </div>
       <div class="m-card">
         <div class="m-label">Finish point</div>
         <h4>Place de la Constitution</h4>
-        <p>One of Luxembourg's most iconic viewpoints, overlooking the Petrusse valley.</p>
+        <p>One of Luxembourg's most iconic viewpoints, overlooking the Petrusse valley. The finish is in the city centre, with free tram and bus connections back to Kirchberg.</p>
         <a class="m-map" href="https://www.google.com/maps/search/?api=1&query=49.608972,6.129194" target="_blank" rel="noopener">Open in Google Maps</a>
       </div>
     </div>
@@ -503,6 +525,7 @@ footer{background:var(--dark);padding:56px 36px 32px}
         <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
       </div>
       <div class="cal-grid" id="cal-grid"></div>
+      <p class="cal-empty" id="cal-empty">No dates available this month. Try the next month, or follow us on Instagram to hear about new dates.</p>
       <div class="cal-leg">
         <div class="cl-item"><div class="cl-dot" style="background:rgba(34,197,94,0.25)"></div>Available</div>
         <div class="cl-item"><div class="cl-dot" style="background:#D6F53C"></div>Selected</div>
@@ -526,15 +549,17 @@ footer{background:var(--dark);padding:56px 36px 32px}
       <div class="ear-row">
         <input type="checkbox" id="ears" onchange="updT()">
         <label for="ears">Add earphone rental</label>
-        <span class="ep">+3 per pair</span>
+        <span class="ep">+ EUR 3 per person</span>
       </div>
       <div class="total-row">
         <span class="tl">Total</span>
-        <span class="ta" id="total">20</span>
+        <span class="ta" id="total">EUR 20</span>
       </div>
       <div class="inc-kit"><svg class="gift-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12.5h18"/><path d="M12 8c-1.5-3-5-3.5-5-1.2C7 8 9 8 12 8Zm0 0c1.5-3 5-3.5 5-1.2C17 8 15 8 12 8Z"/></svg>Includes a post-run surprise kit</div>
       <button class="pay-btn" onclick="doPay()">Pay securely with Stripe</button>
       <p class="refund-note">Free cancellation up to 24 hours before the tour. No questions asked.</p>
+      <p class="health-note">By booking, you confirm you are in good health and able to run about 6 km, and that you take part at your own risk.</p>
+      <p class="refund-note">Questions? Write to us at <a href="mailto:luxrun.tours@outlook.com">luxrun.tours@outlook.com</a></p>
     </div>
   </div>
 </section>
@@ -678,6 +703,7 @@ function rCal(){
   const off=fd===0?6:fd-1;
   const dim=new Date(cY,cM+1,0).getDate();
   const tod=new Date();
+  let anyDate=false;
   for(let i=0;i<off;i++){const e=document.createElement('div');e.className='cc';g.appendChild(e)}
   for(let d=1;d<=dim;d++){
     const el=document.createElement('div');
@@ -689,8 +715,10 @@ function rCal(){
     else if(session&&session.spotsLeft>0){el.className=sel===k?'cc sel':'cc av';el.onclick=()=>selDate(d,k,session.spotsLeft,session.startTime)}
     else if(session&&session.spotsLeft<=0){el.className='cc fu'}
     else{el.className='cc'}
+    if(!past&&session)anyDate=true;
     el.textContent=d;g.appendChild(el);
   }
+  document.getElementById('cal-empty').style.display=anyDate?'none':'block';
 }
 function fmtTime(v){const m=String(v||'').match(/(\d{1,2}):(\d{2})/);return m?m[1].padStart(2,'0')+':'+m[2]:'10:00'}
 function selDate(d,k,sp,startTime){
@@ -711,7 +739,7 @@ function nM(){cM++;if(cM>11){cM=0;cY++}rCal()}
 function updT(){
   const p=parseInt(document.getElementById('np').value)||1;
   const e=document.getElementById('ears').checked;
-  const tot=p*20+(e?3:0);
+  const tot=p*20+(e?3*p:0);
   document.getElementById('total').textContent='EUR '+tot;
 }
 async function doPay(){
@@ -768,6 +796,13 @@ function toggleOther(sel) {
 
 loadSessions();
 
+// Back from Stripe without paying
+if(new URLSearchParams(location.search).get('payment')==='cancelled'){
+  document.getElementById('pay-cancelled').style.display='block';
+  openDetail();
+  history.replaceState({}, '', '/');
+}
+
 // GALLERY
 let gI=0;
 function sG(d){
@@ -779,16 +814,22 @@ function sG(d){
 
 // FAQ
 const FQ=[
-  {q:'Do I need to be a professional runner?',a:'Not at all. The tour is suitable for everyone. We run at a comfortable pace, always adaptable to the group.'},
-  {q:'How long does the experience last?',a:'Duration depends on the tour selected. Please check the details of each individual tour for the exact distance and estimated duration.'},
+  {q:'Do I need to be a professional runner?',a:'Not at all. You should be able to run about 6 km at an easy pace. We run at around 6:00-6:30 min/km, always adapted to the group, with short stops along the way.'},
+  {q:'How long does the experience last?',a:'For the Luxembourg City Running Tour, plan about 1h15 to 1h30 in total: a warm-up and short briefing at the start, about 40 minutes of running over roughly 6 km, and a stop at the finish line.'},
+  {q:'What language is the audio in?',a:'The audio stories are currently in English. More languages are coming soon.'},
   {q:'Do I need internet during the run?',a:'No. The app needs to be downloaded and set up before you arrive, but once your tour is loaded it works entirely offline via GPS. No internet connection is needed during the run.'},
   {q:'Can I join alone?',a:'Absolutely. Most participants join solo and meet the group on the day. You start as a stranger and finish having shared something real with new people.'},
   {q:'Where exactly do we meet?',a:'The meeting point depends on the tour you choose. You will find the exact start and finish points, with a map link, in the details of each tour and in your confirmation email. Please arrive 5 minutes before the start time and look for the LuxRun guide.'},
+  {q:'How do I get back after the finish?',a:'The Luxembourg City Running Tour starts in Kirchberg and finishes in the city centre, with tram and bus connections back to Kirchberg. Public transport in Luxembourg is free. There is no place to leave bags during the run, so we recommend travelling light.'},
+  {q:'Can I come by car?',a:'Yes. The Coque has a paid car park right at the start. As the tour finishes in the city centre, you will need to take the tram or bus back to Kirchberg to collect your car, so please check the car park closing time. On busy event evenings it can be full, so public transport is often the easiest option.'},
   {q:'What happens if it rains?',a:'The tour runs in all weather conditions. Dress accordingly and bring a waterproof layer. Luxembourg weather is unpredictable, come prepared and embrace it.'},
+  {q:'What if LuxRun has to cancel the tour?',a:'If we ever need to cancel a tour, for example because of extreme weather or for safety reasons, we will let you know by email as soon as possible and give you a full refund.'},
   {q:'I have food allergies. Can I still join?',a:'Yes, absolutely. During booking we ask about any food allergies or intolerances to make sure the post-run kit is suitable for you.'},
-  {q:'What is included in the price?',a:'The price includes the guided run, the professional audio storytelling and a surprise kit waiting for you at the finish line. We like to keep it a surprise, so we will not spoil what is inside.'},
-  {q:'Can I rent earphones on the day?',a:'Yes, earphone rental is available at booking for a small additional fee. Simply select the option when completing your reservation. Earphones must be returned at the end of the tour.'},
-  {q:'What is the cancellation policy?',a:'Free cancellation up to 24 hours before the tour, no questions asked. Cancellations made less than 24 hours before the start are non-refundable.'}
+  {q:'What is included in the price?',a:'The price is EUR 20 per person and includes the guided run, the professional audio storytelling and a surprise kit waiting for you at the finish line. We like to keep it a surprise, so we will not spoil what is inside.'},
+  {q:'Can I rent earphones?',a:'Yes. You can add earphone rental when you book, for EUR 3 per person. Earphones must be returned at the end of the tour. You are also welcome to bring your own.'},
+  {q:'What is the cancellation policy?',a:'Free cancellation up to 24 hours before the tour, no questions asked. Use the link in your confirmation email to cancel. Cancellations made less than 24 hours before the start are non-refundable.'},
+  {q:'Is the tour safe for me?',a:'The tour is a light group run, but you take part at your own risk. Please only join if you are in good health and able to run about 6 km. If you are unsure, check with your doctor first.'},
+  {q:'I have another question.',a:'Write to us at luxrun.tours@outlook.com and we will get back to you as soon as possible.'}
 ];
 const fl=document.getElementById('faq-list');
 FQ.forEach(f=>{
@@ -853,13 +894,13 @@ async function loadCancelBooking(token) {
 
     document.getElementById('cancel-details').innerHTML =
       '<p><strong>Name:</strong> ' + data.name + '</p>' +
-      '<p><strong>Date:</strong> ' + data.date + (data.time ? ' at ' + data.time : '') + '</p>' +
+      '<p><strong>Date:</strong> ' + (data.dateLabel || data.date) + (data.time ? ' at ' + data.time : '') + '</p>' +
       '<p><strong>Participants:</strong> ' + data.people + '</p>';
 
     if (!data.canCancel) {
       const w = document.getElementById('cancel-warning');
       w.style.display = 'block';
-      w.textContent = 'This booking is less than 24 hours away and is no longer eligible for a free refund.';
+      w.textContent = 'This booking is less than 24 hours away and is no longer eligible for a free refund. If you cannot make it, please let us know at luxrun.tours@outlook.com.';
       const btn = document.getElementById('cancel-confirm-btn');
       btn.disabled = true;
       btn.textContent = 'Cancellation window expired';
