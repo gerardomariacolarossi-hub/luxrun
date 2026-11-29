@@ -46,8 +46,12 @@ async function airtableFetch(path, options = {}) {
 
 function confirmationEmail(meta, sessionDate, time, cancelUrl) {
   const people = parseInt(meta.people) || 1;
+  const earphones = meta.earphones === 'true'
+    ? `Rental included (${people} pair${people > 1 ? 's' : ''})`
+    : 'Not rented, please bring your own';
   return `
-    <div style="font-family:sans-serif;max-width:560px;margin:0 auto;padding:32px">
+    <div style="font-family:sans-serif;max-width:560px;margin:0 auto;padding:32px;color:#18180F">
+      <div style="background:#D6F53C;border-radius:12px;padding:14px 20px;margin-bottom:28px"><span style="font-size:20px;font-weight:800;letter-spacing:-0.02em;color:#18180F">LuxRun</span><span style="font-size:13px;color:#18180F;margin-left:10px">Running tours that tell stories</span></div>
       <h1 style="font-size:24px;font-weight:700;margin-bottom:8px">You're in, ${meta.firstName}!</h1>
       <p style="color:#555;line-height:1.7;margin-bottom:24px">Your spot on the Luxembourg City Running Tour is confirmed.</p>
       <div style="background:#F7F6F1;border-radius:12px;padding:20px;margin-bottom:24px">
@@ -57,25 +61,11 @@ function confirmationEmail(meta, sessionDate, time, cancelUrl) {
         <p style="margin:0 0 8px"><strong>Start:</strong> Coque Sports Centre, Kirchberg (<a href="https://www.google.com/maps/search/?api=1&query=49.624222,6.15575" style="color:#18180F">open in Maps</a>)</p>
         <p style="margin:0 0 8px"><strong>Finish:</strong> Place de la Constitution (<a href="https://www.google.com/maps/search/?api=1&query=49.608972,6.129194" style="color:#18180F">open in Maps</a>)</p>
         <p style="margin:0 0 8px"><strong>Food allergies:</strong> ${meta.allergies || 'None'}</p>
-        ${meta.earphones === 'true' ? `<p style="margin:0"><strong>Earphones:</strong> Rental included (${people} pair${people > 1 ? 's' : ''})</p>` : ''}
+        <p style="margin:0"><strong>Earphones:</strong> ${earphones}</p>
       </div>
-      <p style="color:#555;line-height:1.7;margin-bottom:16px"><strong>How it goes:</strong> plan about 1h15 to 1h30 in total. We start with a warm-up and a short briefing, then run about 6 km in around 40 minutes at an easy pace adapted to the group, and finish with a stop at the finish line. The audio is in English.</p>
-      <p style="color:#555;line-height:1.7;margin-bottom:16px"><strong>Important:</strong> The day before your tour you will receive a separate email with your personal QR code. Download the app in advance. It works fully offline via GPS, no internet needed during the run.</p>
-      <div style="background:#F0FAE0;border-radius:12px;padding:18px;margin-bottom:20px;border:1px solid #C8E88A">
-        <p style="margin:0 0 6px;font-weight:600;color:#18180F">A post-run kit is waiting for you at the finish line.</p>
-        <p style="margin:0;font-size:14px;color:#3B3B30">We have prepared a little surprise to celebrate the end of your run.</p>
-      </div>
-      <div style="background:#F7F6F1;border-radius:12px;padding:18px;margin-bottom:20px">
-        <p style="margin:0 0 10px;font-weight:600;color:#18180F">What to bring:</p>
-        <p style="margin:0 0 4px;font-size:14px;color:#3B3B30">Running shoes and comfortable sportswear</p>
-        <p style="margin:0 0 4px;font-size:14px;color:#3B3B30">Earphones, essential for the audio experience</p>
-        <p style="margin:0 0 4px;font-size:14px;color:#3B3B30">Fully charged phone with the app set up in advance</p>
-        <p style="margin:0 0 4px;font-size:14px;color:#3B3B30">Visible or reflective sportswear</p>
-        <p style="margin:0;font-size:14px;color:#3B3B30">Headlamp if running in autumn or winter</p>
-      </div>
-      <p style="color:#555;line-height:1.7;margin-bottom:16px">Please arrive 5 minutes before the start time and look for the LuxRun guide. The finish is in the city centre, with free tram and bus connections back to Kirchberg, so we recommend travelling light. Coming by car? The Coque has a paid car park: check its closing time, as you will need to come back from the finish to collect your car.</p>
+      <p style="color:#555;line-height:1.7;margin-bottom:16px"><strong>What happens next:</strong> before your tour you will receive an email with your personal QR code for the audio app and everything you need for the day.</p>
       <p style="color:#555;line-height:1.7;margin-bottom:24px">Questions? Just reply to this email or write to <a href="mailto:luxrun.tours@outlook.com" style="color:#18180F">luxrun.tours@outlook.com</a>.</p>
-      <a href="${cancelUrl}" style="display:inline-block;background:#18180F;color:#fff;padding:12px 24px;border-radius:100px;font-size:14px;font-weight:600;text-decoration:none">Cancel booking</a>
+      <a href="${cancelUrl}" style="display:inline-block;background:#D6F53C;color:#18180F;padding:12px 24px;border-radius:100px;font-size:14px;font-weight:700;text-decoration:none">Cancel booking</a>
       <p style="color:#999;font-size:13px;margin-top:12px">Free cancellation up to 24 hours before the tour.</p>
       <hr style="border:none;border-top:1px solid #E0E0E0;margin:24px 0">
       <p style="color:#999;font-size:12px">2026 LuxRun. Luxembourg City.</p>
