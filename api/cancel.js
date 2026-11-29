@@ -153,7 +153,8 @@ module.exports = async (req, res) => {
           reply_to: 'luxrun.tours@outlook.com',
           subject: 'Your LuxRun booking has been cancelled',
           html: `
-            <div style="font-family:sans-serif;max-width:560px;margin:0 auto;padding:32px">
+            <div style="font-family:sans-serif;max-width:560px;margin:0 auto;padding:32px;color:#18180F">
+              <div style="background:#D6F53C;border-radius:12px;padding:14px 20px;margin-bottom:28px"><span style="font-size:20px;font-weight:800;letter-spacing:-0.02em;color:#18180F">LuxRun</span><span style="font-size:13px;color:#18180F;margin-left:10px">Running tours that tell stories</span></div>
               <h1 style="font-size:24px;font-weight:700;margin-bottom:8px">Booking cancelled</h1>
               <p style="color:#555;line-height:1.7;margin-bottom:24px">Your booking for the Luxembourg City Running Tour on <strong>${when}</strong> has been cancelled.</p>
               <p style="color:#555;line-height:1.7;margin-bottom:24px">Your refund has been processed and will appear on your statement within 5-10 business days.</p>
