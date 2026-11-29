@@ -51,7 +51,7 @@ module.exports = async (req, res) => {
         firstName,
         lastName,
         email,
-        allergies: allergies || 'None',
+        allergies: String(allergies || 'None').slice(0, 450),
       },
     });
 
