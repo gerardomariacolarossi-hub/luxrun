@@ -105,6 +105,7 @@ module.exports = async (req, res) => {
     const saveParticipant = airtableFetch('/Participants', {
       method: 'POST',
       body: JSON.stringify({
+        typecast: true,
         fields: {
           'Full Name': `${meta.firstName} ${meta.lastName}`,
           Email: meta.email,
