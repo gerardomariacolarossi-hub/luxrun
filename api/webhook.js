@@ -110,6 +110,7 @@ module.exports = async (req, res) => {
           'Full Name': `${meta.firstName} ${meta.lastName}`,
           Email: meta.email,
           'Tour Date': sessionDate,
+          'Tour Time': time,
           'Number of People': parseInt(meta.people),
           'Food Allergies': meta.allergies,
           'Earphone Rental': meta.earphones === 'true',
