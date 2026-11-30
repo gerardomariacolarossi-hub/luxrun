@@ -59,10 +59,19 @@ async function findBookingByToken(token) {
   return data.records?.[0] || null;
 }
 
-async function findSession(dateStr) {
+async function findSession(booking, dateStr) {
+  // 1) Bookings made after the multi-session update store the exact session id.
+  const id = String(booking.fields['Session ID'] || '');
+  if (/^rec[A-Za-z0-9]+$/.test(id)) {
+    const rec = await airtable(`/Sessions/${id}`);
+    if (rec && rec.id) return rec;
+  }
+  // 2) Older bookings: match by date, and by time when there is one.
   // Date fields cannot be filtered with a text formula, so we filter here.
   const data = await airtable('/Sessions');
-  return data.records?.find((r) => r.fields['Date'] === dateStr) || null;
+  const sameDay = (data.records || []).filter((r) => r.fields['Date'] === dateStr);
+  const t = String(booking.fields['Tour Time'] || '');
+  return sameDay.find((r) => t && wallTime(r.fields['Start Time']) === t) || sameDay[0] || null;
 }
 
 // Works out when the tour really starts and how many hours are left.
@@ -74,7 +83,7 @@ async function getTiming(booking) {
     return { dateStr: raw, time: null, hoursUntil: 999, session: null };
   }
   const dateStr = m[0];
-  const session = await findSession(dateStr);
+  const session = await findSession(booking, dateStr);
   const time = session ? wallTime(session.fields['Start Time']) : '10:00';
   const hoursUntil = (luxStartInstant(dateStr, time) - Date.now()) / 36e5;
   return { dateStr, time, hoursUntil, session };
