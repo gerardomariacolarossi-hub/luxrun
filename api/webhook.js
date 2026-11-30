@@ -98,8 +98,17 @@ module.exports = async (req, res) => {
   const sessionDate = meta.date;
 
   try {
-    const allSessions = await airtableFetch('/Sessions');
-    const airtableSession = allSessions.records?.find((r) => r.fields['Date'] === sessionDate);
+    // Find the exact session: by its id first, then by date and time (older bookings).
+    let airtableSession = null;
+    if (/^rec[A-Za-z0-9]+$/.test(meta.sessionId || '')) {
+      const rec = await airtableFetch(`/Sessions/${meta.sessionId}`);
+      if (rec && rec.id) airtableSession = rec;
+    }
+    if (!airtableSession) {
+      const allSessions = await airtableFetch('/Sessions');
+      const sameDay = (allSessions.records || []).filter((r) => r.fields['Date'] === sessionDate);
+      airtableSession = sameDay.find((r) => wallTime(r.fields['Start Time']) === meta.time) || sameDay[0] || null;
+    }
     const time = airtableSession ? wallTime(airtableSession.fields['Start Time']) : (meta.time || '10:00');
 
     const saveParticipant = airtableFetch('/Participants', {
@@ -111,6 +120,7 @@ module.exports = async (req, res) => {
           Email: meta.email,
           'Tour Date': sessionDate,
           'Tour Time': time,
+          'Session ID': airtableSession ? airtableSession.id : '',
           'Number of People': parseInt(meta.people),
           'Food Allergies': meta.allergies,
           'Earphone Rental': meta.earphones === 'true',
