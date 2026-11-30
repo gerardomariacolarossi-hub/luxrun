@@ -6,7 +6,7 @@ module.exports = async (req, res) => {
   }
 
   try {
-    const { date, time, people, earphones, firstName, lastName, email, allergies } = req.body;
+    const { date, time, sessionId, people, earphones, firstName, lastName, email, allergies } = req.body;
 
     const lineItems = [
       {
@@ -46,6 +46,7 @@ module.exports = async (req, res) => {
       metadata: {
         date,
         time,
+        sessionId: /^rec[A-Za-z0-9]+$/.test(String(sessionId || '')) ? String(sessionId) : '',
         people: String(people),
         earphones: String(earphones),
         firstName,
