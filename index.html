@@ -261,6 +261,13 @@ nav.sc{border-bottom:1px solid var(--border)}
 @media(max-width:768px){.facts{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.facts{gap:10px}.fact{padding:14px}.fact-v{font-size:15px}.fact-s{font-size:12px}}
 .tcard-meta{font-size:13px;font-weight:600;color:var(--ink);margin:-6px 0 16px}
+.slots-label{font-size:13px;font-weight:500;color:var(--ink2);margin-bottom:8px}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.slot{border:1px solid var(--border);border-radius:100px;padding:9px 16px;font-size:14px;font-family:var(--font-body);font-weight:600;color:var(--ink);background:var(--white);cursor:pointer;transition:background var(--ease),border-color var(--ease)}
+.slot small{font-weight:400;color:var(--muted);margin-left:6px}
+.slot.on{background:var(--lime);border-color:var(--lime)}
+.slot.on small{color:var(--ink)}
+.slot:disabled{opacity:.45;cursor:not-allowed}
 .cal-empty{display:none;font-size:14px;color:var(--ink2);text-align:center;padding:4px 16px 16px;line-height:1.6}
 .pay-cancelled{display:none;background:#FFF8E6;border:1px solid #F0D060;border-radius:12px;padding:14px 16px;margin:24px 0 0;font-size:14px;color:#7A5F00;line-height:1.6}
 .ear-note{font-size:12px;color:var(--muted);margin:-8px 0 16px;padding:0 4px;line-height:1.5}
@@ -541,6 +548,7 @@ footer{background:var(--dark);padding:56px 36px 32px}
     <div class="bform" id="bform">
       <div class="bform-title">Complete your booking</div>
       <div class="bform-date" id="bform-date">Select a date above</div>
+      <div id="slots-wrap" style="display:none"><div class="slots-label">Choose a time</div><div class="slots" id="slots"></div></div>
       <span class="bform-spots" id="bform-spots"></span>
       <div class="fgrow">
         <div class="fg"><label>First name</label><input type="text" placeholder="Mario"></div>
@@ -691,8 +699,8 @@ function closeDetail(){
 // CALENDAR — reads from Airtable
 const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-let cY=new Date().getFullYear(),cM=new Date().getMonth(),sel=null;
-let sessionsData = {}; // {date: {spotsLeft, startTime}}
+let cY=new Date().getFullYear(),cM=new Date().getMonth(),sel=null,selSession=null;
+let sessionsData = {}; // {date: [{id, spotsLeft, startTime}, ...]} sorted by time
 
 async function loadSessions() {
   try {
@@ -700,8 +708,9 @@ async function loadSessions() {
     const data = await res.json();
     sessionsData = {};
     (data.sessions || []).forEach(s => {
-      sessionsData[s.date] = { spotsLeft: s.spotsLeft, startTime: s.startTime };
+      (sessionsData[s.date] = sessionsData[s.date] || []).push({ id: s.id, spotsLeft: s.spotsLeft, startTime: fmtTime(s.startTime) });
     });
+    Object.values(sessionsData).forEach(list => list.sort((a, b) => a.startTime.localeCompare(b.startTime)));
     rCal();
   } catch(err) {
     console.error('Failed to load sessions:', err);
@@ -724,29 +733,46 @@ function rCal(){
     const k=cY+'-'+p2(cM+1)+'-'+p2(d);
     const dt=new Date(cY,cM,d);
     const past=dt<new Date(tod.getFullYear(),tod.getMonth(),tod.getDate());
-    const session=sessionsData[k];
+    const list=sessionsData[k];
+    const open=list?list.some(x=>x.spotsLeft>0):false;
     if(past){el.className='cc pa'}
-    else if(session&&session.spotsLeft>0){el.className=sel===k?'cc sel':'cc av';el.onclick=()=>selDate(d,k,session.spotsLeft,session.startTime)}
-    else if(session&&session.spotsLeft<=0){el.className='cc fu'}
+    else if(open){el.className=sel===k?'cc sel':'cc av';el.onclick=()=>selDate(d,k)}
+    else if(list){el.className='cc fu'}
     else{el.className='cc'}
-    if(!past&&session)anyDate=true;
+    if(!past&&list)anyDate=true;
     el.textContent=d;g.appendChild(el);
   }
   document.getElementById('cal-empty').style.display=anyDate?'none':'block';
 }
 function fmtTime(v){const m=String(v||'').match(/(\d{1,2}):(\d{2})/);return m?m[1].padStart(2,'0')+':'+m[2]:'10:00'}
-function selDate(d,k,sp,startTime){
-  sel=k;rCal();
-  const dt=new Date(cY,cM,d);
-  const timeStr=fmtTime(startTime);
-  document.getElementById('bform-date').dataset.time = timeStr;
-  // Store the ISO date key for the API
-  document.getElementById('bform-date').dataset.isoDate = k;
-  document.getElementById('bform-date').textContent=DN[dt.getDay()]+', '+d+' '+MN[cM]+' '+cY+' at '+timeStr;
-  document.getElementById('bform-spots').textContent=sp+' spot'+(sp!==1?'s':'')+' remaining';
+function dayLabel(k){const[y,m,d]=k.split('-').map(Number);const dt=new Date(y,m-1,d);return DN[dt.getDay()]+', '+d+' '+MN[m-1]+' '+y}
+function selDate(d,k){
+  sel=k;selSession=null;rCal();
+  const list=sessionsData[k]||[];
+  const bd=document.getElementById('bform-date');
+  bd.dataset.isoDate=k;bd.dataset.time='';bd.textContent=dayLabel(k);
+  document.getElementById('bform-spots').textContent='';
+  const box=document.getElementById('slots');box.innerHTML='';
+  list.forEach(s=>{
+    const b=document.createElement('button');b.type='button';b.className='slot';b.dataset.id=s.id;
+    b.innerHTML=s.startTime+'<small>'+(s.spotsLeft>0?s.spotsLeft+' spot'+(s.spotsLeft!==1?'s':''):'Full')+'</small>';
+    if(s.spotsLeft<=0)b.disabled=true;else b.onclick=()=>selSlot(s.id);
+    box.appendChild(b);
+  });
+  const open=list.filter(s=>s.spotsLeft>0);
+  document.getElementById('slots-wrap').style.display=list.length>1?'block':'none';
+  if(open.length===1)selSlot(open[0].id);
   const f=document.getElementById('bform');f.classList.add('on');
   setTimeout(()=>f.scrollIntoView({behavior:'smooth',block:'nearest'}),40);
   updT();
+}
+function selSlot(id){
+  const s=(sessionsData[sel]||[]).find(x=>x.id===id);if(!s)return;
+  selSession=s;
+  document.querySelectorAll('#slots .slot').forEach(b=>b.classList.toggle('on',b.dataset.id===id));
+  const bd=document.getElementById('bform-date');
+  bd.dataset.time=s.startTime;bd.textContent=dayLabel(sel)+' at '+s.startTime;
+  document.getElementById('bform-spots').textContent=s.spotsLeft+' spot'+(s.spotsLeft!==1?'s':'')+' remaining';
 }
 function pM(){cM--;if(cM<0){cM=11;cY--}rCal()}
 function nM(){cM++;if(cM>11){cM=0;cY++}rCal()}
@@ -768,8 +794,20 @@ async function doPay(){
   const email = document.querySelector('input[type="email"]').value;
   const allergies = getAllergies();
 
-  if (!firstName || !lastName || !email || !sel) {
-    alert('Please fill in all fields and select a date.');
+  if (!sel || !selSession) {
+    alert('Please select a date and a time.');
+    btn.textContent = 'Pay securely with Stripe';
+    btn.disabled = false;
+    return;
+  }
+  if (!firstName || !lastName || !email) {
+    alert('Please fill in all fields.');
+    btn.textContent = 'Pay securely with Stripe';
+    btn.disabled = false;
+    return;
+  }
+  if (people > selSession.spotsLeft) {
+    alert('Only ' + selSession.spotsLeft + ' spot' + (selSession.spotsLeft !== 1 ? 's are' : ' is') + ' left for this time. Please reduce the number of participants or choose another time.');
     btn.textContent = 'Pay securely with Stripe';
     btn.disabled = false;
     return;
@@ -781,7 +819,8 @@ async function doPay(){
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         date: document.getElementById('bform-date').dataset.isoDate || document.getElementById('bform-date').textContent,
-        time: document.getElementById('bform-date').dataset.time || '10:00',
+        time: selSession.startTime,
+        sessionId: selSession.id,
         people,
         earphones,
         firstName,
